@@ -11,7 +11,7 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 // InventorySpiritEntity.
 // I'm not even sure if this whole config file works upon further investigation.
 // TODO: more investigation why is it not letting me config in the mod menu
-@EventBusSubscriber(modid = InventorySpirits.ID, bus = EventBusSubscriber.Bus.MOD)
+@EventBusSubscriber(modid = InventorySpirits.ID)
 public class ISConfig {
     private static final ModConfigSpec.Builder BUILDER = new ModConfigSpec.Builder();
 

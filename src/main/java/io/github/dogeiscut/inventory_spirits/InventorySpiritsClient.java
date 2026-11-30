@@ -13,7 +13,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
 
-@EventBusSubscriber(modid = InventorySpirits.ID, bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
+@EventBusSubscriber(modid = InventorySpirits.ID, value = Dist.CLIENT)
 public class InventorySpiritsClient {
     public static final ModelLayerLocation INVENTORY_SPIRIT_LAYER = new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(InventorySpirits.ID, "inventory_spirit"), "main");
 
