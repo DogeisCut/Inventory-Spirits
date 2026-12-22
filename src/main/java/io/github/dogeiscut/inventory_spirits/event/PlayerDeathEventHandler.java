@@ -47,7 +47,7 @@ public class PlayerDeathEventHandler {
 
         Vec3 deathPos = new Vec3(player.getX(), player.getY() + 0.25d, player.getZ());
 
-        if (ModList.get().isLoaded("sable")) {
+        if (ModList.get().isLoaded("sable") && !ISConfig.Server.DISABLE_SABLE_SUPPORT.get()) {
             SubLevel subLevel = Sable.HELPER.getTrackingSubLevel(player);
 
             if (subLevel != null) {

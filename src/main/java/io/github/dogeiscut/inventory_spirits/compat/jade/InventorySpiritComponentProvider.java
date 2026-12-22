@@ -2,6 +2,7 @@ package io.github.dogeiscut.inventory_spirits.compat.jade;
 
 import io.github.dogeiscut.inventory_spirits.InventorySpirits;
 import io.github.dogeiscut.inventory_spirits.content.inventory_spirit.InventorySpiritEntity;
+import io.github.dogeiscut.inventory_spirits.registry.ISConfig;
 import io.github.dogeiscut.inventory_spirits.util.ExperienceHelper;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -44,6 +45,7 @@ public class InventorySpiritComponentProvider implements IEntityComponentProvide
         Optional<InventorySpiritDataProvider.Data> maybeData =
                 InventorySpiritDataProvider.INSTANCE.decodeFromData(accessor);
         if (maybeData.isEmpty()) return;
+        if (ISConfig.Server.JADE_SIMPLE_TOOLTIP.get()) return;
         InventorySpiritDataProvider.Data data = maybeData.get();
 
         if (accessor.getEntity() instanceof InventorySpiritEntity spirit) {

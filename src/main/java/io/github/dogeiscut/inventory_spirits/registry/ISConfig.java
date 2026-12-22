@@ -21,7 +21,11 @@ public class ISConfig {
                 FLOAT_IN_LAVA,
                 FLOAT_IN_WATER,
                 GLOWING,
-                AMBIENT_SOUNDS;
+                AMBIENT_SOUNDS,
+                DISABLE_CURIOS_SUPPORT,
+                DISABLE_COSMETIC_ARMOR_REWORKED_SUPPORT,
+                DISABLE_SABLE_SUPPORT,
+                JADE_SIMPLE_TOOLTIP;
 
         public static final ModConfigSpec.EnumValue<ExperienceMode> EXPERIENCE_MODE;
         public static final ModConfigSpec.IntValue EXPERIENCE_PERCENT, VANILLA_XP_PER_LEVEL, VANILLA_XP_CAP;
@@ -59,6 +63,21 @@ public class ISConfig {
             B.push("effects");
             GLOWING = B.define("glowing", false);
             AMBIENT_SOUNDS = B.define("ambientSounds", true);
+            B.pop();
+
+            B.push("modSupport");
+            B.push("curios");
+            DISABLE_CURIOS_SUPPORT = B.define("disableCuriosSupport", false);
+            B.pop();
+            B.push("cosmeticArmorReworked");
+            DISABLE_COSMETIC_ARMOR_REWORKED_SUPPORT = B.define("disableCosmeticArmorReworked", false);
+            B.pop();
+            B.push("sable");
+            DISABLE_SABLE_SUPPORT = B.define("disableSableSupport", false);
+            B.pop();
+            B.push("jade");
+            JADE_SIMPLE_TOOLTIP = B.define("jadeSimpleTooltip", false);
+            B.pop();
             B.pop();
 
             SPEC = B.build();

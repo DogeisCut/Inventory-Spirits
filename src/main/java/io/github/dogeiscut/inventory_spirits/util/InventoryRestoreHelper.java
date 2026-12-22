@@ -1,6 +1,7 @@
 package io.github.dogeiscut.inventory_spirits.util;
 
 import io.github.dogeiscut.inventory_spirits.content.inventory_spirit.StoredItemRecord;
+import io.github.dogeiscut.inventory_spirits.registry.ISConfig;
 import lain.mods.cos.api.CosArmorAPI;
 import lain.mods.cos.api.inventory.CAStacksBase;
 import net.minecraft.core.NonNullList;
@@ -29,7 +30,7 @@ public final class InventoryRestoreHelper {
                 restoreToSlot(player, SlotAccessor.of(inv), record.originalSlot(), stack);
             }
             case CURIOS -> {
-                if (ModList.get().isLoaded("curios")) {
+                if (ModList.get().isLoaded("curios") && !ISConfig.Server.DISABLE_CURIOS_SUPPORT.get()) {
                     ICurioStacksHandler stacksHandler = CuriosApi.getCuriosInventory(player)
                             .map(handler -> handler.getCurios().get(record.subType()))
                             .orElse(null);
@@ -43,7 +44,7 @@ public final class InventoryRestoreHelper {
                 }
             }
             case COSMETIC_ARMOR -> {
-                if (ModList.get().isLoaded("cosmeticarmorreworked")) {
+                if (ModList.get().isLoaded("cosmeticarmorreworked") && !ISConfig.Server.DISABLE_COSMETIC_ARMOR_REWORKED_SUPPORT.get()) {
                     CAStacksBase cosArmor = CosArmorAPI.getCAStacks(player.getUUID());
                     restoreToSlot(player, SlotAccessor.of(cosArmor), record.originalSlot(), stack);
                 } else {

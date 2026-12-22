@@ -87,5 +87,6 @@
     - [ ] Allow spirits to pick up experience (default: false)
     - [ ] Mob inventory spirit drop behavior (default: never) (options: always, when holding player items, never)
     - [ ] Spirits retain potion effects option
+    - [ ] Spirit copy locator bar color (plus backport support for if you bar color is changed)
     - Some of these are mutually exclusive and need to be merged accordingly
     - Also a lot of these are ideas and havent been updated with me developing the mod so they probably don't make sense
