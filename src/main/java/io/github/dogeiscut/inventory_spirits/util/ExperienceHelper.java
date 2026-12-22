@@ -1,13 +1,9 @@
 package io.github.dogeiscut.inventory_spirits.util;
 
+import io.github.dogeiscut.inventory_spirits.registry.ISConfig;
 import net.minecraft.world.entity.player.Player;
 
 public final class ExperienceHelper {
-
-    // TODO (Next Release): Config option
-    public static final int VANILLA_DEATH_XP_PER_LEVEL = 7;
-    // TODO (Next Release): Config option
-    public static final int VANILLA_DEATH_XP_CAP = 100;
 
     private ExperienceHelper() {
     }
@@ -48,7 +44,7 @@ public final class ExperienceHelper {
 
     public static int getVanillaDeathExperience(int totalExperience) {
         int level = getLevelForExperience(totalExperience);
-        return Math.min(level * VANILLA_DEATH_XP_PER_LEVEL, VANILLA_DEATH_XP_CAP);
+        return Math.min(level * ISConfig.Server.VANILLA_XP_PER_LEVEL.get(), ISConfig.Server.VANILLA_XP_CAP.get());
     }
 
     public static int applyFlatExperienceReduction(int totalExperience, int flatReduction) {

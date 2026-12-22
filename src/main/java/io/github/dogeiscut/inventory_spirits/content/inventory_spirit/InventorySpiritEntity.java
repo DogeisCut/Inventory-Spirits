@@ -104,9 +104,18 @@ public class InventorySpiritEntity extends Entity {
             entity.deathReasonText = damageSource.getLocalizedDeathMessage(player).getString();
         }
 
-        int bankedExperience = ExperienceHelper.getPlayerExperiencePoints(player);
-        entity.setTotalExperience(bankedExperience);
-        if (clearPlayer) {
+        int points = ExperienceHelper.getPlayerExperiencePoints(player);
+        ISConfig.ExperienceMode mode = ISConfig.Server.EXPERIENCE_MODE.get();
+
+        int stored = switch (mode) {
+            case ISConfig.ExperienceMode.FULL -> points;
+            case ISConfig.ExperienceMode.VANILLA -> ExperienceHelper.getVanillaDeathExperience(points);
+            case ISConfig.ExperienceMode.DROP -> 0;
+        };
+        stored = (int) ((long) stored * ISConfig.Server.EXPERIENCE_PERCENT.get() / 100);
+        entity.setTotalExperience(stored);
+
+        if (clearPlayer && mode != ISConfig.ExperienceMode.DROP) {
             player.totalExperience = 0;
             player.experienceLevel = 0;
             player.experienceProgress = 0.0f;

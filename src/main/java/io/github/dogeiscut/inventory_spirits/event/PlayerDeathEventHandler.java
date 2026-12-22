@@ -1,7 +1,6 @@
 package io.github.dogeiscut.inventory_spirits.event;
 
 import dev.ryanhcode.sable.Sable;
-import dev.ryanhcode.sable.mixinterface.entity.entities_stick_sublevels.EntityStickExtension;
 import dev.ryanhcode.sable.sublevel.SubLevel;
 import io.github.dogeiscut.inventory_spirits.InventorySpirits;
 import io.github.dogeiscut.inventory_spirits.content.inventory_spirit.InventorySpiritEntity;

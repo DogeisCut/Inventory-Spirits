@@ -15,48 +15,33 @@
   "entity.inventory_spirits.inventory_spirit.steal": "You do not own this spirit",
   "config.jade.plugin_inventory_spirits.spirit_contents": "Inventory Spirit Contents",
   "entity.inventory_spirits.inventory_spirit.collected": "Inventory collected",
-
   "inventory_spirits.configuration.title": "Inventory Spirits Settings",
-
   "inventory_spirits.configuration.disable": "Disable",
   "inventory_spirits.configuration.disable.tooltip": "Disables inventory spirits from spawning globally, for debugging or whatever.",
-
   "inventory_spirits.configuration.createOnVoidDeath": "Spawn on Void Death",
   "inventory_spirits.configuration.createOnVoidDeath.tooltip": "Spawn a spirit when you die in the void.",
-
   "inventory_spirits.configuration.createForCreative": "Spawn for Creative Players",
   "inventory_spirits.configuration.createForCreative.tooltip": "Spawn a spirit when a creative-mode player dies.",
-
   "inventory_spirits.configuration.createForEmpty": "Spawn When Empty",
   "inventory_spirits.configuration.createForEmpty.tooltip": "Spawn a spirit even if there are no items or experience.",
-
   "inventory_spirits.configuration.allowStealing": "Allow Stealing",
   "inventory_spirits.configuration.allowStealing.tooltip": "Let players other than the owner collect or break a spirit.",
-
   "inventory_spirits.configuration.punchable": "Breakable",
   "inventory_spirits.configuration.punchable.tooltip": "Let spirits be broken by punching them.",
-
   "inventory_spirits.configuration.punchDropsItems": "Punch Drops Items",
   "inventory_spirits.configuration.punchDropsItems.tooltip": "Breaking a spirit drops its contents. If off, the puncher collects them instead.",
-
   "inventory_spirits.configuration.requireShiftToCollect": "Require Sneak to Collect",
   "inventory_spirits.configuration.requireShiftToCollect.tooltip": "Require sneaking while right-clicking to collect a spirit.",
-
   "inventory_spirits.configuration.floatInLava": "Float in Lava",
   "inventory_spirits.configuration.floatInLava.tooltip": "Spirits rise to the surface of lava.",
-
   "inventory_spirits.configuration.floatInWater": "Float in Water",
   "inventory_spirits.configuration.floatInWater.tooltip": "Spirits rise to the surface of water.",
-
   "inventory_spirits.configuration.glowing": "Glowing",
   "inventory_spirits.configuration.glowing.tooltip": "Give new spirits a glowing outline.",
-
   "inventory_spirits.configuration.ambientSounds": "Ambient Sounds",
   "inventory_spirits.configuration.ambientSounds.tooltip": "Spirits occasionally make noise.",
-
   "inventory_spirits.configuration.particles": "Particles",
   "inventory_spirits.configuration.particles.tooltip": "Show dust particles around spirits (client-side).",
-
   "inventory_spirits.configuration.spawning": "Spawning",
   "inventory_spirits.configuration.spawning.tooltip": "When spirits are created.",
   "inventory_spirits.configuration.interaction": "Interaction",
@@ -64,5 +49,15 @@
   "inventory_spirits.configuration.physics": "Physics",
   "inventory_spirits.configuration.physics.tooltip": "How spirits move and float.",
   "inventory_spirits.configuration.effects": "Effects",
-  "inventory_spirits.configuration.effects.tooltip": "Visuals and sounds."
+  "inventory_spirits.configuration.effects.tooltip": "Visuals and sounds.",
+  "inventory_spirits.configuration.experience": "Experience",
+  "inventory_spirits.configuration.experience.tooltip": "What happens to your XP on death.",
+  "inventory_spirits.configuration.experienceMode": "Experience Mode",
+  "inventory_spirits.configuration.experienceMode.tooltip": "FULL: spirit keeps all XP.\nVANILLA: spirit keeps only what vanilla would drop.\nDROP: XP drops as orbs, not stored.",
+  "inventory_spirits.configuration.experiencePercent": "Experience Kept (%)",
+  "inventory_spirits.configuration.experiencePercent.tooltip": "Percentage of the stored XP that survives. The rest is lost. Applied after the experience mode.",
+  "inventory_spirits.configuration.vanillaXpPerLevel": "Vanilla XP Per Level",
+  "inventory_spirits.configuration.vanillaXpPerLevel.tooltip": "Points per level for VANILLA mode.",
+  "inventory_spirits.configuration.vanillaXpCap": "Vanilla XP Cap",
+  "inventory_spirits.configuration.vanillaXpCap.tooltip": "Maximum points stored in VANILLA mode."
 }
