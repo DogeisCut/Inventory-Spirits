@@ -1,34 +1,70 @@
 package io.github.dogeiscut.inventory_spirits.registry;
 
-import io.github.dogeiscut.inventory_spirits.InventorySpirits;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.fml.event.config.ModConfigEvent;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
-// The full config option list from TODO.md's "Next Release" section is planned for a later
-// update. For 1.0.0 this just covers the one behavior that was previously hardcoded in
-// InventorySpiritEntity.
-// I'm not even sure if this whole config file works upon further investigation.
-// TODO: more investigation why is it not letting me config in the mod menu
-@EventBusSubscriber(modid = InventorySpirits.ID)
 public class ISConfig {
-    private static final ModConfigSpec.Builder BUILDER = new ModConfigSpec.Builder();
 
-//    private static final ModConfigSpec.BooleanValue KICK_ITEMS_FROM_ORIGINAL_SLOT = BUILDER
-//            .comment(
-//                    "Whether restoring an item to its original inventory slot should kick out whatever is currently occupying that slot.",
-//                    "false (default): if the original slot is occupied, the item is placed anywhere else that fits (or dropped if the inventory is full).",
-//                    "true: the item always returns to its original slot, and whatever was there is placed elsewhere (or dropped) instead."
-//            )
-//            .define("kickItemsFromOriginalSlot", false);
+    public static final class Server {
+        private static final ModConfigSpec.Builder B = new ModConfigSpec.Builder();
 
-    public static final ModConfigSpec SPEC = BUILDER.build();
+        public static final ModConfigSpec.BooleanValue
+                DISABLE,
+                CREATE_ON_VOID_DEATH,
+                CREATE_FOR_CREATIVE,
+                CREATE_FOR_EMPTY,
 
-    // public static boolean kickItemsFromOriginalSlot;
+                ALLOW_STEALING,
+                PUNCHABLE,
+                PUNCH_DROPS_ITEMS,
+                REQUIRE_SHIFT,
 
-    @SubscribeEvent
-    static void onLoad(final ModConfigEvent event) {
-        //kickItemsFromOriginalSlot = KICK_ITEMS_FROM_ORIGINAL_SLOT.get();
+                FLOAT_IN_LAVA,
+                FLOAT_IN_WATER,
+
+                GLOWING,
+                AMBIENT_SOUNDS;
+
+        static {
+            DISABLE = B.define("disable", false);
+
+            B.push("spawning");
+            CREATE_ON_VOID_DEATH = B.define("createOnVoidDeath", true);
+            CREATE_FOR_CREATIVE  = B.define("createForCreative", true);
+            CREATE_FOR_EMPTY     = B.define("createForEmpty", false);
+            B.pop();
+
+            B.push("interaction");
+            ALLOW_STEALING    = B.define("allowStealing", true);
+            PUNCHABLE         = B.define("punchable", true);
+            PUNCH_DROPS_ITEMS = B.define("punchDropsItems", true);
+            REQUIRE_SHIFT     = B.define("requireShiftToCollect", true);
+            B.pop();
+
+            B.push("physics");
+            FLOAT_IN_LAVA  = B.define("floatInLava", true);
+            FLOAT_IN_WATER = B.define("floatInWater", false);
+            B.pop();
+
+            B.push("effects");
+            GLOWING        = B.define("glowing", false);
+            AMBIENT_SOUNDS = B.define("ambientSounds", true);
+            B.pop();
+        }
+
+        public static final ModConfigSpec SPEC = B.build();
+    }
+
+    public static final class Client {
+        private static final ModConfigSpec.Builder B = new ModConfigSpec.Builder();
+
+        public static final ModConfigSpec.BooleanValue PARTICLES;
+
+        static {
+            B.push("effects");
+            PARTICLES = B.define("particles", true);
+            B.pop();
+        }
+
+        public static final ModConfigSpec SPEC = B.build();
     }
 }

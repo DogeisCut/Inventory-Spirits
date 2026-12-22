@@ -5,6 +5,8 @@ import dev.ryanhcode.sable.mixinterface.entity.entities_stick_sublevels.EntitySt
 import dev.ryanhcode.sable.sublevel.SubLevel;
 import io.github.dogeiscut.inventory_spirits.InventorySpirits;
 import io.github.dogeiscut.inventory_spirits.content.inventory_spirit.InventorySpiritEntity;
+import io.github.dogeiscut.inventory_spirits.registry.ISConfig;
+import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.GameRules;
 import net.minecraft.world.level.Level;
@@ -21,6 +23,10 @@ public class PlayerDeathEventHandler {
 
     @SubscribeEvent(priority = EventPriority.HIGHEST)
     public static void onPlayerDeath(LivingDeathEvent event) {
+        if (ISConfig.Server.DISABLE.get()) {
+            return;
+        }
+
         if (!(event.getEntity() instanceof Player player) || player.level().isClientSide()) {
             return;
         }
@@ -28,6 +34,10 @@ public class PlayerDeathEventHandler {
         if (player.level().getGameRules().getBoolean(GameRules.RULE_KEEPINVENTORY)) {
             return;
         }
+
+        if (!ISConfig.Server.CREATE_FOR_CREATIVE.get() && player.isCreative()) return;
+        if (!ISConfig.Server.CREATE_ON_VOID_DEATH.get()
+                && event.getSource().is(DamageTypes.FELL_OUT_OF_WORLD)) return;
 
         Level level = player.level();
 

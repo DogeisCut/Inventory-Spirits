@@ -1,6 +1,7 @@
 package io.github.dogeiscut.inventory_spirits.content.inventory_spirit;
 
 import dev.ryanhcode.sable.mixinterface.entity.entities_stick_sublevels.EntityStickExtension;
+import io.github.dogeiscut.inventory_spirits.registry.ISConfig;
 import io.github.dogeiscut.inventory_spirits.registry.ISEntities;
 import io.github.dogeiscut.inventory_spirits.registry.ISParticles;
 import io.github.dogeiscut.inventory_spirits.registry.ISSoundEvents;
@@ -58,8 +59,6 @@ public class InventorySpiritEntity extends Entity {
     private static final int VERTICAL_SAFETY_MARGIN = 1;
     // TODO (Next Release): Config option
     private static final double MAX_VOID_RISE_SPEED = 1.0d;
-    // TODO (Next Release): Config option
-    private static final boolean ALLOW_STEALING = true;
     // TODO (Next Release): Config option
     private static final float INTERACTION_SIZE = 1.0f;
 
@@ -163,12 +162,19 @@ public class InventorySpiritEntity extends Entity {
             }
         }
 
-        // TODO (Next Release): Config option
-        if (entity.getTotalExperience() == 0 && entity.getStoredItems().isEmpty()) {
+        if (!ISConfig.Server.CREATE_FOR_EMPTY.get()
+                && entity.getTotalExperience() == 0 && entity.getStoredItems().isEmpty()) {
             return null;
         }
 
+        entity.setGlowingTag(ISConfig.Server.GLOWING.get());
+
         return entity;
+    }
+
+    private boolean canAccess(Player player) {
+        return ISConfig.Server.ALLOW_STEALING.get() || getOwner() == null
+                || player.getUUID().equals(getOwner());
     }
 
     public void drop() {
@@ -214,8 +220,8 @@ public class InventorySpiritEntity extends Entity {
         if (!this.level().isClientSide()) {
             if (this.isRemoved()) return InteractionResult.PASS;
 
-            if (ALLOW_STEALING || player.getUUID().equals(getOwner()) || getOwner() == null) {
-                if (player.isShiftKeyDown()) {
+            if (canAccess(player)) {
+                if (!ISConfig.Server.REQUIRE_SHIFT.get() || player.isShiftKeyDown()) {
                     this.collect(player);
                 } else {
                     player.displayClientMessage(Component.translatable("entity.inventory_spirits.inventory_spirit.hint"), true);
@@ -261,15 +267,22 @@ public class InventorySpiritEntity extends Entity {
             return false;
         }
 
+        if (!ISConfig.Server.PUNCHABLE.get()) return false;
+        if (source.getEntity() instanceof Player p && !canAccess(p)) return false;
+
         // TODO (Next Release): Additional config for handling stealing with breaking
 
         this.markHurt();
         this.accumulatedDamage += amount;
 
         if (this.accumulatedDamage > MAX_DAMAGE) {
-            this.drop();
+            if (!ISConfig.Server.PUNCH_DROPS_ITEMS.get() && source.getEntity() instanceof Player p) {
+                this.collect(p);
+            } else {
+                this.drop();
+            }
         } else if (this.level() instanceof ServerLevel serverLevel) {
-            playHiteffects();
+            playHitEffects();
         }
 
         return true;
@@ -409,7 +422,7 @@ public class InventorySpiritEntity extends Entity {
                 this.setRot(nextYRot, nextXRot);
             }
 
-            if (this.tickCount % 5 == 0) {
+            if (ISConfig.Client.PARTICLES.get() && this.tickCount % 5 == 0) {
                 double offsetX = (this.random.nextDouble() - 0.5d) * 0.25d;
                 double offsetY = getBbHeight() / 2.0f - (this.random.nextDouble() - 0.5d) * 0.25d;
                 double offsetZ = (this.random.nextDouble() - 0.5d) * 0.25d;
@@ -467,8 +480,9 @@ public class InventorySpiritEntity extends Entity {
 
         BlockPos pos = this.blockPosition();
         FluidState fluidState = this.level().getFluidState(pos);
-        boolean inLava = fluidState.is(FluidTags.LAVA);
-        double lavaSurfaceY = pos.getY() + fluidState.getHeight(this.level(), pos);
+        boolean floating = (ISConfig.Server.FLOAT_IN_LAVA.get() && fluidState.is(FluidTags.LAVA))
+                || (ISConfig.Server.FLOAT_IN_WATER.get() && fluidState.is(FluidTags.WATER));
+        double surfaceY = pos.getY() + fluidState.getHeight(this.level(), pos);
 
         double lowerBound = minY + VERTICAL_SAFETY_MARGIN;
         double upperBound = maxY - VERTICAL_SAFETY_MARGIN;
@@ -477,8 +491,8 @@ public class InventorySpiritEntity extends Entity {
 
         if (belowVoidBoundary) {
             dy += FLOAT_ACCELERATION * (1.0d + (lowerBound - y) * 0.05d);
-        } else if (inLava) {
-            double depthBelowSurface = Math.max(lavaSurfaceY - y, 0.0d);
+        } else if (floating) {
+            double depthBelowSurface = Math.max(surfaceY - y, 0.0d);
             dy += FLOAT_ACCELERATION * (1.0d + depthBelowSurface * 0.05d);
         } else if (y > upperBound) {
             dy -= FLOAT_ACCELERATION * (1.0d + (y - upperBound) * 0.05d);
@@ -521,6 +535,9 @@ public class InventorySpiritEntity extends Entity {
     }
 
     private void playAmbientSounds() {
+        if (!ISConfig.Server.AMBIENT_SOUNDS.get()) {
+            return;
+        }
         if (!(this.level() instanceof ServerLevel serverLevel)) return;
         float randomPitch = 0.8F + random.nextFloat() * 0.4F;
         if (this.tickCount % 33 == 0 && this.random.nextFloat() < 0.35f) {
@@ -551,7 +568,7 @@ public class InventorySpiritEntity extends Entity {
                 14, 0.1d, 0.1d, 0.1d, 0.15d);
     }
 
-    private void playHiteffects() {
+    private void playHitEffects() {
         if (!(this.level() instanceof ServerLevel serverLevel)) return;
         float randomPitch = 0.8F + random.nextFloat() * 0.4F;
         serverLevel.playSound(null, this.getX(), this.getY(), this.getZ(),

@@ -27,7 +27,8 @@ public class InventorySpirits {
         ISParticles.register(modEventBus);
         ISSoundEvents.register(modEventBus);
 
-        modContainer.registerConfig(ModConfig.Type.COMMON, ISConfig.SPEC);
+        modContainer.registerConfig(ModConfig.Type.SERVER, ISConfig.Server.SPEC);
+        modContainer.registerConfig(ModConfig.Type.CLIENT, ISConfig.Client.SPEC);
 
         if (FMLEnvironment.dist == Dist.CLIENT) {
             modContainer.registerExtensionPoint(IConfigScreenFactory.class, ConfigurationScreen::new);
