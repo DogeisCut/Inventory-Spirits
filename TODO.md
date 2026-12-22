@@ -39,7 +39,7 @@
     - Current code was written for tracking, which spirits dont do anymore
     - im too lazy to fix this ATM im just gonna release the mod...
 
-# Next Release
+# Next Releases 
 
 - [ ] Cool spawn animation, like synced with player death or smth
 - [ ] (more) custom particles (one for breaking and maybe other stuff)
@@ -52,9 +52,9 @@
     - [X] Create for empty inventories (default: false)
     - [X] Allow stealing (default: true)
     - [ ] Max spirits per player (drops oldest) (default: Infinity)
-    - [ ] Store Behavior on death (default: store experience and items) (options: store experience and drop items, store
+    - [X] Store Behavior on death (default: store experience and items) (options: store experience and drop items, store
       experience and items, drop experience and store items)
-    - [ ] Experience returns on collect (default: whatever minecraft does)
+    - [X] Experience returns on collect (default: whatever minecraft does)
     - [X] Punch drops items (default: true) (false would make this act like right-clicking)
     - [X] Float in lava (default: true)
     - [X] Float in water (default: false)
@@ -75,8 +75,8 @@
     - [ ] Solid spirits (default: false)
     - [ ] Pushable spirits (default: false)
     - [ ] Leashable spirits (default: false)
-    - [ ] Push spirits out of these blocks (default: bedrock, void_air, end_portal_frame, end_portal, end_gateway,
-      nether_portal)
+    - [X] Push spirits out of these blocks (default: bedrock, void_air, end_portal_frame, end_portal, end_gateway,
+      nether_portal) (this is redundant since i just made spirits solid, though that could be config too)
     - [ ] Spirits go through portals (default: false)
     - [ ] Auto collect distance (default: disabled) (is normally a radius)
     - [ ] Spirit ambient noises (default: true)
@@ -86,5 +86,6 @@
     - [ ] Allow spirits to pick up items (default: false)
     - [ ] Allow spirits to pick up experience (default: false)
     - [ ] Mob inventory spirit drop behavior (default: never) (options: always, when holding player items, never)
+    - [ ] Spirits retain potion effects option
     - Some of these are mutually exclusive and need to be merged accordingly
     - Also a lot of these are ideas and havent been updated with me developing the mod so they probably don't make sense

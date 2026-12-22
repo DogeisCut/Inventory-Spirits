@@ -7,6 +7,8 @@ public class ISConfig {
     public enum ExperienceMode {FULL, VANILLA, DROP}
 
     public static final class Server {
+        private static final ModConfigSpec.Builder B = new ModConfigSpec.Builder();
+
         public static final ModConfigSpec.BooleanValue
                 DISABLE,
                 CREATE_ON_VOID_DEATH,
@@ -18,13 +20,13 @@ public class ISConfig {
                 REQUIRE_SHIFT,
                 FLOAT_IN_LAVA,
                 FLOAT_IN_WATER,
-                GLOWING, 
+                GLOWING,
                 AMBIENT_SOUNDS;
 
         public static final ModConfigSpec.EnumValue<ExperienceMode> EXPERIENCE_MODE;
         public static final ModConfigSpec.IntValue EXPERIENCE_PERCENT, VANILLA_XP_PER_LEVEL, VANILLA_XP_CAP;
-        private static final ModConfigSpec.Builder B = new ModConfigSpec.Builder();
-        public static final ModConfigSpec SPEC = B.build();
+
+        public static final ModConfigSpec SPEC;
 
         static {
             DISABLE = B.define("disable", false);
@@ -58,18 +60,24 @@ public class ISConfig {
             GLOWING = B.define("glowing", false);
             AMBIENT_SOUNDS = B.define("ambientSounds", true);
             B.pop();
+
+            SPEC = B.build();
         }
     }
 
     public static final class Client {
-        public static final ModConfigSpec.BooleanValue PARTICLES;
         private static final ModConfigSpec.Builder B = new ModConfigSpec.Builder();
-        public static final ModConfigSpec SPEC = B.build();
+
+        public static final ModConfigSpec.BooleanValue PARTICLES;
+
+        public static final ModConfigSpec SPEC;
 
         static {
             B.push("effects");
             PARTICLES = B.define("particles", true);
             B.pop();
+
+            SPEC = B.build();
         }
     }
 }

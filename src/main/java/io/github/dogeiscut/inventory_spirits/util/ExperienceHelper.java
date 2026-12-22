@@ -44,7 +44,8 @@ public final class ExperienceHelper {
 
     public static int getVanillaDeathExperience(int totalExperience) {
         int level = getLevelForExperience(totalExperience);
-        return Math.min(level * ISConfig.Server.VANILLA_XP_PER_LEVEL.get(), ISConfig.Server.VANILLA_XP_CAP.get());
+        return (int) Math.min((long) level * ISConfig.Server.VANILLA_XP_PER_LEVEL.get(),
+                ISConfig.Server.VANILLA_XP_CAP.get());
     }
 
     public static int applyFlatExperienceReduction(int totalExperience, int flatReduction) {
