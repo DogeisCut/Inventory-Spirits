@@ -53,7 +53,7 @@
   "inventory_spirits.configuration.experience": "Experience",
   "inventory_spirits.configuration.experience.tooltip": "What happens to your XP on death.",
   "inventory_spirits.configuration.experienceMode": "Experience Mode",
-  "inventory_spirits.configuration.experienceMode.tooltip": "FULL: spirit keeps all XP.\nVANILLA: spirit keeps only what vanilla would drop.\nDROP: XP drops as orbs, not stored.",
+  "inventory_spirits.configuration.experienceMode.tooltip": "FULL: spirit keeps all XP.\nVANILLA: spirit keeps only what vanilla would drop.\nDROP: XP drops as orbs, not stored. Experience percent is ignored.",
   "inventory_spirits.configuration.experiencePercent": "Experience Kept (%)",
   "inventory_spirits.configuration.experiencePercent.tooltip": "Percentage of the stored XP that survives. The rest is lost. Applied after the experience mode.",
   "inventory_spirits.configuration.vanillaXpPerLevel": "Vanilla XP Per Level",

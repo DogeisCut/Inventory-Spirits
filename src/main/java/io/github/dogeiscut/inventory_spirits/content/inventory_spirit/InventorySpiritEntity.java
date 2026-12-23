@@ -145,7 +145,7 @@ public class InventorySpiritEntity extends Entity {
             }
         }
 
-        if (ModList.get().isLoaded("curios")) {
+        if (ModList.get().isLoaded("curios") && !ISConfig.Server.DISABLE_CURIOS_SUPPORT.get()) {
             CuriosApi.getCuriosInventory(player).ifPresent(handler -> {
                 handler.getCurios().forEach((identifier, stacksHandler) -> {
                     var stacks = stacksHandler.getStacks();
@@ -160,7 +160,7 @@ public class InventorySpiritEntity extends Entity {
             });
         }
 
-        if (ModList.get().isLoaded("cosmeticarmorreworked")) {
+        if (ModList.get().isLoaded("cosmeticarmorreworked") && !ISConfig.Server.DISABLE_COSMETIC_ARMOR_REWORKED_SUPPORT.get()) {
             CAStacksBase cosArmor = CosArmorAPI.getCAStacks(player.getUUID());
             for (int i = 0; i < cosArmor.getSlots(); i++) {
                 ItemStack stack = cosArmor.getStackInSlot(i);
